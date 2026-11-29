@@ -100,7 +100,7 @@ function doorPositions(st) {
 function chamberHTML(id, interactive = true) {
   const th = thronePositions(ST), doors = doorPositions(ST);
   const hot = interactive ? th.map(t => { const j = charById(ST, t.id); return `<button class="hot" style="left:${(t.x * 100).toFixed(2)}%;top:${((t.y - 0.06) * 100).toFixed(2)}%;width:6.5%;height:16%" data-act="judge" data-id="${t.id}" aria-label="${esc(j.name)}, ${esc(j.juris)}">${esc(j.name)}</button>`; }).join('')
-    + doors.map(d => `<button class="hot door" style="left:${(d.x * 100).toFixed(2)}%;top:${((d.y + d.h / 2) * 100).toFixed(2)}%;width:${(d.w * 100).toFixed(2)}%;height:${(d.h * 100).toFixed(2)}%" data-act="door" data-door="${d.k}" aria-label="Door of ${d.label}">${d.label}</button><span class="tag" style="left:${(d.x * 100).toFixed(2)}%;top:${((d.y + d.h + 0.01) * 100).toFixed(2)}%">${d.label}</span>`).join('')
+    + doors.map(d => `<button class="hot door" style="left:${(d.x * 100).toFixed(2)}%;top:${((d.y + d.h / 2) * 100).toFixed(2)}%;width:${(d.w * 100).toFixed(2)}%;height:${(d.h * 100).toFixed(2)}%" data-act="door" data-door="${d.k}" aria-label="Door of ${d.label}">${d.label}</button><span class="tag" style="left:${(d.x * 100).toFixed(2)}%;top:${((d.y - 0.052) * 100).toFixed(2)}%">${d.label}</span>`).join('')
     + `<button class="hot" style="left:50%;top:76%;width:9%;height:20%" data-act="go" data-screen="office" aria-label="The Central Cosmic Throne">Throne</button>` : '';
   return `<div class="chamber" id="${id}"><canvas aria-label="The Cosmic Tribunal chamber: an obsidian floor over a galaxy, twelve floating thrones, the Central Cosmic Throne, and the doors of Trial, Petition and Hidden Verdict" role="img"></canvas>${hot}</div>`;
 }

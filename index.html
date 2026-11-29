@@ -43,7 +43,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* ---------- App frame ---------- */
 #app{position:relative;z-index:1;display:grid;grid-template-columns:var(--rail) minmax(0,1fr);min-height:100%}
-#rail{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;background:linear-gradient(180deg,rgba(8,11,18,.94),rgba(16,24,45,.94));border-right:1px solid var(--line);padding:18px 0 24px;padding-left:env(safe-area-inset-left,0px);scrollbar-width:thin}
+#rail{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))!important;background:linear-gradient(180deg,rgba(8,11,18,.94),rgba(16,24,45,.94));border-right:1px solid var(--line);padding:18px 0 24px;padding-left:env(safe-area-inset-left,0px);scrollbar-width:thin}
 .brand{display:flex;gap:10px;align-items:center;padding:0 18px 16px;border-bottom:1px solid var(--line2);margin-bottom:10px}
 .brand svg{flex:none}
 .brand b{display:block;font-family:var(--f-display);font-weight:700;font-size:19px;letter-spacing:.08em;color:var(--champ);line-height:1.05;text-transform:uppercase}
@@ -208,9 +208,8 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .chamber .hot:hover,.chamber .hot:focus-visible{border-color:var(--champ);box-shadow:0 0 18px rgba(241,220,160,.4)}
 .chamber .door{border-radius:40% 40% 2px 2px}
 .chamber .tag{position:absolute;transform:translate(-50%,0);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--champ);pointer-events:none;text-shadow:0 1px 4px #000;white-space:nowrap}
-.stages{display:flex;gap:0;overflow-x:auto;border:1px solid var(--line2)}
-.stages div{flex:1 0 96px;padding:8px 8px;font-size:11px;color:var(--faint);border-right:1px solid var(--line3);line-height:1.25}
-.stages div:last-child{border-right:0}
+.stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));border:1px solid var(--line2);border-right:0;border-bottom:0}
+.stages div{padding:8px 8px;font-size:11px;color:var(--faint);border-right:1px solid var(--line3);border-bottom:1px solid var(--line3);line-height:1.25}
 .stages div b{display:block;font-family:var(--f-mono);font-size:10px;color:var(--faint)}
 .stages div.done{color:var(--muted)} .stages div.done b{color:var(--gold)}
 .stages div.cur{background:rgba(212,175,55,.12);color:var(--champ)} .stages div.cur b{color:var(--champ)}
@@ -282,6 +281,24 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 body.calm *{animation:none!important;transition:none!important}
 
 /* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  table.rt-wide thead{display:none}
+  table.rt-wide,table.rt-wide tbody,table.rt-wide tr,table.rt-wide td{display:block;width:100%}
+  table.rt-wide tr{border:1px solid var(--line2);background:rgba(10,15,28,.55);padding:8px 12px;margin-bottom:10px}
+  table.rt-wide td{border:0;padding:5px 0;display:grid;grid-template-columns:minmax(112px,36%) minmax(0,1fr);gap:12px;align-items:start;text-align:left!important;min-width:0;overflow-wrap:anywhere}
+  table.rt-wide td::before{content:attr(data-label);font-size:10px;letter-spacing:.08em;overflow-wrap:normal;word-break:keep-all;text-transform:uppercase;color:var(--faint);padding-top:2px}
+  table.rt-wide td.nolabel{grid-template-columns:minmax(0,1fr)} table.rt-wide td.nolabel::before{content:none}
+  table.rt-wide td input[type=text],table.rt-wide td input[type=number],table.rt-wide td select{width:100%!important}
+}
+@media (max-width:760px){
+  table.rt thead{display:none}
+  table.rt,table.rt tbody,table.rt tr,table.rt td{display:block;width:100%}
+  table.rt tr{border:1px solid var(--line2);background:rgba(10,15,28,.55);padding:8px 12px;margin-bottom:10px}
+  table.rt td{border:0;padding:5px 0;display:grid;grid-template-columns:minmax(112px,36%) minmax(0,1fr);gap:12px;align-items:start;text-align:left!important;min-width:0;overflow-wrap:anywhere}
+  table.rt td::before{content:attr(data-label);font-size:10px;letter-spacing:.08em;overflow-wrap:normal;word-break:keep-all;text-transform:uppercase;color:var(--faint);padding-top:2px}
+  table.rt td.nolabel{grid-template-columns:minmax(0,1fr)} table.rt td.nolabel::before{content:none}
+  table.rt td input[type=text],table.rt td input[type=number],table.rt td select{width:100%!important}
+}
 @media (max-width:1400px){.opsstats{display:none}}
 @media (max-width:1180px){.datebox span{display:none}.timectl button{padding:6px 7px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.indgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.opsstats .hide-md{display:none}}
 @media (max-width:960px){
@@ -297,6 +314,9 @@ body.calm *{animation:none!important;transition:none!important}
   .briefing blockquote{font-size:17px}
   .g4{grid-template-columns:minmax(0,1fr)}
   .opsstats{display:none}
+  .datebox{flex:1}
+  .timectl{order:4;flex-basis:100%}
+  .timectl button{flex:1}
   .cmdwrap{order:5;flex-basis:100%}
   .timectl button{padding:6px 7px}
   .doc{padding:22px 18px;font-size:15.5px}
@@ -2637,7 +2657,7 @@ function doorPositions(st) {
 function chamberHTML(id, interactive = true) {
   const th = thronePositions(ST), doors = doorPositions(ST);
   const hot = interactive ? th.map(t => { const j = charById(ST, t.id); return `<button class="hot" style="left:${(t.x * 100).toFixed(2)}%;top:${((t.y - 0.06) * 100).toFixed(2)}%;width:6.5%;height:16%" data-act="judge" data-id="${t.id}" aria-label="${esc(j.name)}, ${esc(j.juris)}">${esc(j.name)}</button>`; }).join('')
-    + doors.map(d => `<button class="hot door" style="left:${(d.x * 100).toFixed(2)}%;top:${((d.y + d.h / 2) * 100).toFixed(2)}%;width:${(d.w * 100).toFixed(2)}%;height:${(d.h * 100).toFixed(2)}%" data-act="door" data-door="${d.k}" aria-label="Door of ${d.label}">${d.label}</button><span class="tag" style="left:${(d.x * 100).toFixed(2)}%;top:${((d.y + d.h + 0.01) * 100).toFixed(2)}%">${d.label}</span>`).join('')
+    + doors.map(d => `<button class="hot door" style="left:${(d.x * 100).toFixed(2)}%;top:${((d.y + d.h / 2) * 100).toFixed(2)}%;width:${(d.w * 100).toFixed(2)}%;height:${(d.h * 100).toFixed(2)}%" data-act="door" data-door="${d.k}" aria-label="Door of ${d.label}">${d.label}</button><span class="tag" style="left:${(d.x * 100).toFixed(2)}%;top:${((d.y - 0.052) * 100).toFixed(2)}%">${d.label}</span>`).join('')
     + `<button class="hot" style="left:50%;top:76%;width:9%;height:20%" data-act="go" data-screen="office" aria-label="The Central Cosmic Throne">Throne</button>` : '';
   return `<div class="chamber" id="${id}"><canvas aria-label="The Cosmic Tribunal chamber: an obsidian floor over a galaxy, twelve floating thrones, the Central Cosmic Throne, and the doors of Trial, Petition and Hidden Verdict" role="img"></canvas>${hot}</div>`;
 }
@@ -3044,7 +3064,7 @@ SCREENS.settings = () => {
   <div class="stack" style="gap:14px">${plate('Audio', `<label class="row" style="gap:8px;font-size:13px"><input type="checkbox" data-chg="pref" data-k="muted" id="pMuted" ${PREFS.muted ? 'checked' : ''}> Mute all sound</label>${[['master', 'Master volume'], ['music', 'Ambient music and chamber'], ['sfx', 'Notifications and interface']].map(([k, l]) => `<label class="f" style="margin-top:8px">${l}<input type="range" min="0" max="1" step="0.05" value="${PREFS[k]}" data-chg="pref" data-k="${k}" id="p-${k}"></label>`).join('')}<p class="faint" style="font-size:12px">All audio is generated in the browser. Sound starts only after you unmute.</p>`)}
   ${plate('Display', `<label class="row" style="gap:8px;font-size:13px"><input type="checkbox" data-chg="pref" data-k="big" id="pBig" ${PREFS.big ? 'checked' : ''}> Larger text</label><label class="row" style="gap:8px;font-size:13px;margin-top:6px"><input type="checkbox" data-chg="pref" data-k="calm" id="pCalm" ${PREFS.calm ? 'checked' : ''}> Reduce motion</label><div class="btnrow" style="margin-top:10px"><button class="btn sm ghost" data-act="replayIntro">Replay opening scene</button></div>`)}
   ${plate('Reset campaign', confirmReset ? `<p class="bad" style="margin-top:0">This restarts the current ${esc(MODE_NAMES[ST.meta.mode])} campaign from day 0. The current state is saved to the autosave slot first.</p><div class="btnrow"><button class="btn danger" data-act="resetYes">Yes, reset the campaign</button><button class="btn" data-act="resetNo">Cancel</button></div>` : `<div class="btnrow"><button class="btn danger" data-act="resetAsk">Restart this campaign…</button><button class="btn danger" data-act="resetAllAsk">Erase everything and start fresh…</button></div>`)}</div></div>
-  ${plate('Development status', `<div class="tablewrap"><table><tbody>${ROADMAP.map(([p, s, d]) => `<tr><td style="white-space:nowrap"><b>${esc(p)}</b></td><td><span class="pill ${s.startsWith('Complete') ? 'good' : 'warn'}">${esc(s)}</span></td><td style="font-size:12.5px">${esc(d)}</td></tr>`).join('')}</tbody></table></div>`)}</div>`;
+  ${plate('Development status', `<div class="tablewrap"><table><thead><tr><th>Phase</th><th>Status</th><th>What it includes</th></tr></thead><tbody>${ROADMAP.map(([p, s, d]) => `<tr><td><b>${esc(p)}</b></td><td><span class="pill ${s.startsWith('Complete') ? 'good' : 'warn'}" style="white-space:normal">${esc(s)}</span></td><td style="font-size:12.5px">${esc(d)}</td></tr>`).join('')}</tbody></table></div>`)}</div>`;
 };
 
 
@@ -3159,7 +3179,7 @@ function buildShell() {
   $('#opsbar').innerHTML = `<button class="iconbtn" id="menuBtn" data-act="menu" aria-label="Open navigation">${icon('menu')}</button>
   <div class="datebox"><b id="opsDate"></b><span id="opsDay"></span></div>
   <div class="timectl" role="group" aria-label="Time controls"><button data-act="speed" data-s="paused" id="sp-paused">Pause</button><button data-act="speed" data-s="normal" id="sp-normal">Play</button><button data-act="speed" data-s="fast" id="sp-fast">Fast</button><button data-act="adv" data-n="1" title="Advance one day">+1d</button><button data-act="adv" data-n="7" title="Advance one week">+1w</button><button data-act="adv" data-n="30" title="Advance one month">+1m</button><button data-act="adv" data-n="360" title="Advance one year">+1y</button></div>
-  <form class="cmdwrap" data-form="cmd" autocomplete="off">${icon('search', 15)}<input type="text" id="cmdInput" aria-label="Sovereign’s command" placeholder="Issue a command: “Convene the Cosmic Tribunal”, “Allocate 200 to research”…"></form>
+  <form class="cmdwrap" data-form="cmd" autocomplete="off">${icon('search', 15)}<input type="text" id="cmdInput" aria-label="Sovereign’s command" placeholder="Type a command, e.g. Convene the Tribunal"></form>
   <div class="opsstats"><div class="opsstat"><small>Treasury</small><b id="opsTreasury"></b></div><div class="opsstat hide-md"><small>Approval</small><b id="opsApproval"></b></div><div class="opsstat hide-md"><small>Stability</small><b id="opsStability"></b></div></div>
   <button class="iconbtn" data-act="resetMenu" aria-label="Reset the game" title="Reset the game">${icon('reset')}</button>
   <button class="iconbtn" data-act="sound" id="soundBtn" aria-label="Toggle sound"></button>
@@ -3192,6 +3212,7 @@ function render(force) {
   UI.lastRender = Date.now();
   const scr = SCREENS[UI.screen] ? UI.screen : 'dashboard';
   try { main.innerHTML = SCREENS[scr](); } catch (e) { console.error(e); main.innerHTML = `<div class="screen">${plate('This screen failed to render', `<p>${esc(e.message)}</p><button class="btn" data-act="go" data-screen="dashboard">Return to the dashboard</button>`)}</div>`; }
+  main.querySelectorAll('table').forEach(t => { const hs = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim()); if (!hs.length) return; t.classList.add('rt', hs.length >= 6 ? 'rt-wide' : 'rt-narrow'); t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (hs[i]) td.dataset.label = hs[i]; else td.classList.add('nolabel'); })); });
   const ch = $('#chamberMain canvas'); if (ch) drawChamber(ch);
   if (scr === 'map') initMap();
   if (UI.refocus) { const el = document.getElementById(UI.refocus); if (el) { el.focus(); try { const n = el.value.length; el.setSelectionRange(n, n); } catch (e) {} } UI.refocus = null; }

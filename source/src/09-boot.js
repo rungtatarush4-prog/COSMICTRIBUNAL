@@ -8,7 +8,7 @@ function buildShell() {
   $('#opsbar').innerHTML = `<button class="iconbtn" id="menuBtn" data-act="menu" aria-label="Open navigation">${icon('menu')}</button>
   <div class="datebox"><b id="opsDate"></b><span id="opsDay"></span></div>
   <div class="timectl" role="group" aria-label="Time controls"><button data-act="speed" data-s="paused" id="sp-paused">Pause</button><button data-act="speed" data-s="normal" id="sp-normal">Play</button><button data-act="speed" data-s="fast" id="sp-fast">Fast</button><button data-act="adv" data-n="1" title="Advance one day">+1d</button><button data-act="adv" data-n="7" title="Advance one week">+1w</button><button data-act="adv" data-n="30" title="Advance one month">+1m</button><button data-act="adv" data-n="360" title="Advance one year">+1y</button></div>
-  <form class="cmdwrap" data-form="cmd" autocomplete="off">${icon('search', 15)}<input type="text" id="cmdInput" aria-label="Sovereign’s command" placeholder="Issue a command: “Convene the Cosmic Tribunal”, “Allocate 200 to research”…"></form>
+  <form class="cmdwrap" data-form="cmd" autocomplete="off">${icon('search', 15)}<input type="text" id="cmdInput" aria-label="Sovereign’s command" placeholder="Type a command, e.g. Convene the Tribunal"></form>
   <div class="opsstats"><div class="opsstat"><small>Treasury</small><b id="opsTreasury"></b></div><div class="opsstat hide-md"><small>Approval</small><b id="opsApproval"></b></div><div class="opsstat hide-md"><small>Stability</small><b id="opsStability"></b></div></div>
   <button class="iconbtn" data-act="resetMenu" aria-label="Reset the game" title="Reset the game">${icon('reset')}</button>
   <button class="iconbtn" data-act="sound" id="soundBtn" aria-label="Toggle sound"></button>
@@ -41,6 +41,7 @@ function render(force) {
   UI.lastRender = Date.now();
   const scr = SCREENS[UI.screen] ? UI.screen : 'dashboard';
   try { main.innerHTML = SCREENS[scr](); } catch (e) { console.error(e); main.innerHTML = `<div class="screen">${plate('This screen failed to render', `<p>${esc(e.message)}</p><button class="btn" data-act="go" data-screen="dashboard">Return to the dashboard</button>`)}</div>`; }
+  main.querySelectorAll('table').forEach(t => { const hs = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim()); if (!hs.length) return; t.classList.add('rt', hs.length >= 6 ? 'rt-wide' : 'rt-narrow'); t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (hs[i]) td.dataset.label = hs[i]; else td.classList.add('nolabel'); })); });
   const ch = $('#chamberMain canvas'); if (ch) drawChamber(ch);
   if (scr === 'map') initMap();
   if (UI.refocus) { const el = document.getElementById(UI.refocus); if (el) { el.focus(); try { const n = el.value.length; el.setSelectionRange(n, n); } catch (e) {} } UI.refocus = null; }
