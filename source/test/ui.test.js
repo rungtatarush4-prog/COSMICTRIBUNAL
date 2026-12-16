@@ -1,12 +1,14 @@
 const { chromium } = require('playwright');
-const SHOTS = '/tmp/claude-0/-home-user/10f0e68d-2539-520c-8b4e-b3be939ee1da/scratchpad/shots';
+const path = require('path'), os = require('os'), fs = require('fs');
+const PAGE = 'file://' + path.resolve(__dirname, '../../index.html');
+const SHOTS = process.env.SHOTS || path.join(os.tmpdir(), 'cosmic-tribunal-shots'); fs.mkdirSync(SHOTS, { recursive: true });
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error' && !/fonts\.g|ERR_|net::/.test(m.text())) errors.push('console: ' + m.text()); });
-  await page.goto('file://' + __dirname + '/page.html');
+  await page.goto(PAGE);
   await page.waitForTimeout(700);
   await page.screenshot({ path: SHOTS + '/intro.png' });
   await page.click('[data-act="introEnter"]');
@@ -69,7 +71,7 @@ const SHOTS = '/tmp/claude-0/-home-user/10f0e68d-2539-520c-8b4e-b3be939ee1da/scr
   await page.screenshot({ path: SHOTS + '/dashboard-later.png', fullPage: true });
   const m = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
   m.on('pageerror', e => errors.push('mobile pageerror: ' + e.message));
-  await m.goto('file://' + __dirname + '/page.html'); await m.waitForTimeout(400);
+  await m.goto(PAGE); await m.waitForTimeout(400);
   if (await m.$('#intro.open')) await m.click('[data-act="introEnter"]');
   for (const s of ['dashboard', 'tribunal', 'petitions', 'treasury', 'council', 'legislature', 'settings']) { await m.evaluate(s => go(s), s); await m.waitForTimeout(150); const ov = await m.evaluate(() => document.documentElement.scrollWidth - innerWidth); console.log('mobile', s, 'overflow px', ov); }
   await m.evaluate(() => go('dashboard')); await m.screenshot({ path: SHOTS + '/mobile.png' });
